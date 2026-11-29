@@ -20,7 +20,7 @@
                 e.preventDefault();
                 var fname = $(".fname").val();
                 var lname = $(".lname").val();
-                var gender = $(".input[name='gender']:checked").val();
+                var gender = $("input[name='gender']:checked").val();
                 var dob = $(".dob").val();
                 var vill = $(".vill").val();
                 var dis = $(".dis").val();
@@ -35,7 +35,7 @@
                     vill : vill,
                     dis : dis,
                     pro : pro,
-                    note : note
+                    contact : contact
                 },
                 function(output){
                     $('.show').html(output);
@@ -92,8 +92,8 @@
             </div>
         </div>
         <div class=" col-md-4">
-            <div class=" card">
-                <div class=" card-header">
+            <div class=" card bg-info text-white">
+                <div class=" card-header bg-primary">
                     <h2 class=" text-center ">ຟອມລາຍງານຜົນ</h2>
                 </div>
                 <div class=" card-body">
