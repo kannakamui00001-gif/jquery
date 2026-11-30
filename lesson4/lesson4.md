@@ -19,5 +19,11 @@
 ```sql
 create database db_stock character set utf8 collate utf8_general_ci;
 ```
+## 2 ຈົ່ງສ້າງຕາຕະລາງເພື່ອເກັບກຳຂໍ້ມູນຂອງປະເພດສິນຄ້າຊື່ວ່າ  create ຊື່ວ່າ categoies (ໃຫ້ຮອງຮັບພາສາລາວ) ເຊີ່ງມີຂໍ້ມູນດັ່ງນີ້ : 
 
+cate_id ລະຫັດປະເພດສິນຄ້າ PK (ກຳນົດໃຫ້ເປັນ key ຫຼັກເພື່ອໃ້ຊໃນການເຊື່ອມໂຍງ)
+cate_name  ຊື່ປະເພດສິຄ້າ
+remark ໝາຍເຫດ
+
+### ຄຳສັ່ງທີ່ໃຊ້ : 
 
