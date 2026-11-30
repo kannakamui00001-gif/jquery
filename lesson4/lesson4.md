@@ -16,5 +16,8 @@
 
 ### ຄຳສັ່ງທີ່ໃຊ້ : 
 
+```sql
 create database db_stock character set utf8 collate utf8_general_ci;
+```
+
 
