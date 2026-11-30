@@ -31,7 +31,23 @@ create database db_stock character set utf8 collate utf8_general_ci;
 ```sql
 create table categories ( cate_id int auto_increment primary key , cate_name varchar(30) not null , remark varchar(30) not null) default charset = utf8;
 ```
+## **3 ຈົ່ງສ້າງ folder ຊື່ວ່າ stock ຫຼັງຈາກນັ້ນໃຫ້ສ້າງ file ຊື່ວ່າ connect.php ເພື່ມເຊື່ອມໂຍງກັບຖານຂໍ້ມູນ db_stock**
 
+### **ຄຳສັ່ງທີ່ໃຊ້ :**
+
+```php
+<?php 
+
+$localhost = "localhost";
+$user = "root";
+$passworld = "";
+$database = "db_stock";
+
+$conn = mysqli_connect($localhost , $user , $passworld , $database);
+mysqli_set_charset($conn , "utf8");
+
+?>
+```
 
 
 
