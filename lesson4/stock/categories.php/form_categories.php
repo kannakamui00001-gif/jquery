@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="./bootstrap-5.3.8-dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="./fontawesome-free-7.3.1-web/css/all.min.css">
-    <script src="./java/jquery.js"></script>
-    <script src="./java/alert.js"></script>
+    <link rel="stylesheet" href="../bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../fontawesome-free-7.3.1-web/css/all.min.css">
+    <script src="../java/jquery.js"></script>
+    <script src="../java/alert.js"></script>
     <script>
         $(document).ready(function() {
             $('.send').click(function(e) {
