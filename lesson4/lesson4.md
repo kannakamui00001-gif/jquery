@@ -130,6 +130,49 @@ mysqli_set_charset($conn , "utf8");
 ## **3 ຈົ່ງສ້າງຟາຍລາຍງານ (insert_categories.php) ເພື່ອຮັບເອົາຂໍ້ມູນຈາກຟອມ ຫຼັງຈາກນັ້ນໃຫ້ບັນທຶກເຂົ້າໄປໃນຕາຕະລາງ ໂດຍມີເງື່ອນໄຂວ່າ ຖ້າຫາກວ່າ ສິນຄ້າປະເພດໃດ ທີ່ມີຢູ່ແລ້ວແມ່ນບໍ່ໃຫ້ບັນທຶກເຂົ້າໄປອີກ**
 
 ### **ຄຳສັ່ງທີ່ໃຊ້ :**
+```php
+<script src="../java/alert.js"></script>
 
+<?php
 
+include('./connect.php');
+/** @var mysqli $conn*/
+$cate_name = $_GET['cate_name'];
+$remark = $_GET['remark'];
 
+$select = mysqli_query($conn, "select * from categories where cate_name = '$cate_name'");
+$check = mysqli_num_rows($select);
+if ($check <> 0) {
+    echo "
+    <script>
+        swal.fire({
+        
+        icon : 'error',
+        text : 'ປະເພດສິນຄ້ານີ້ມີແລ້ວ'
+
+        });
+    </script>
+    
+    ";
+} else {
+    $insert = mysqli_query($conn, "insert into categories set cate_name = '$cate_name' , remark = '$remark';");
+    if ($insert) {
+        echo "
+    <script>
+        swal.fire({
+        icon : 'success',
+        text : 'ບັນທຶກສຳເລັດ'
+
+        });
+    </script>
+    
+    ";
+    } else {
+        echo "ບັນທຶກລົ້ມເຫຼວ";
+    }
+}
+
+```
+## **4 ຈົ່ງສ້າງ ຟາຍລາຍງານ (select_categories.php) ເພື່ອດືງເອົາຂໍ້ມູນຈາກຕາຕະລາງ categories ໃນຖາມຂໍ້ມູນອອກມາສະແດງຜົນໃນໜ້າ web alication ພ້ອມທັງແກ້ໄຂ ແລະ ລົບຂໍ້ມູນໄດ້**
+
+### **ຄຳສັ່ງທີ່ໃຊ້ :**
