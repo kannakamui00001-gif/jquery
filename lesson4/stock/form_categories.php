@@ -9,10 +9,36 @@
     <link rel="stylesheet" href="./fontawesome-free-7.3.1-web/css/all.min.css">
     <script src="./java/jquery.js"></script>
     <script src="./java/alert.js"></script>
-    
+    <script>
+        $(document).ready(function() {
+            $('.send').click(function(e) {
+                e.preventDefault();
+                var cate_name = $('.cate_name').val();
+                var remark = $('.remark').val();
+                if (!cate_name) {
+                    swal.fire({
+                        icon: 'error',
+                        title: 'ບັນທຶກຂໍ້ມູນບໍ່ສຳເລັດ',
+                        text: 'ກະລຸນາປ້ອນ ປະເພດສິນຄ້າ',
+                        confirmButtonText: 'OK',
+                        width: '350px'
+                    })
+                } else {
+                    $.get("insert_categories.php", {
+                            cate_name: cate_name,
+                            remark: remark
+                        },
+                        function(output) {
+                            $('.show').html(output);
+                        }
+                    );
+                }
+            });
+        });
+    </script>
 </head>
 
-<body class=" container-fluid py-5">
+<body class=" container-fluid py-5" style="background-color: #4b4848;">
     <div class="row">
         <div class=" col-md-4"></div>
         <div class=" col-md-4 ">
@@ -35,12 +61,12 @@
                 </div>
                 <div class=" card-footer" style="background-color: #5a769f;">
                     <h2 class="text-center">ລາຍງານຂໍ້ມູນ</h2>
-                            <div class="show"></div>
-                    </div>
-
+                    <div class="show"></div>
                 </div>
+
             </div>
         </div>
+    </div>
     </div>
 
 </body>
