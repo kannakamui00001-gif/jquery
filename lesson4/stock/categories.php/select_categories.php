@@ -10,22 +10,25 @@
     <script src="../java/jquery.js"></script>
     <script src="../java/alert.js"></script>
     <script>
-        $(document).ready(function () {
-            $('.delete').on('click', function (e) {
+        $(document).ready(function() {
+            $('.delete').on('click', function(e) {
                 e.preventDefault();
-                const href=$(this).altr('hret')
-                swal.fire({
-                    icon : 'warning',
-                    title : 'ທ່ານຕ້ອງການລົບຂໍ້ມູນແທ້ບໍ່',
-                    showCancelButton:true,
-                    confirmButtonColor:'#3085d6',
-                    cancelButtonColor:'#d33',
-                    confirmButtonText:'OK'
-                }).then((result) => {
-                    if(result.value){
-                        documment.location.href-href;
+                const href = $(this).attr("href");
+                Swal.fire({
+                    title: 'ທ່ານຕ້ອງການລົບຂໍ້ມູນບໍ່',
+                    icon: 'warning',
+                    showCloseButton: true,
+                    showCancelButton: true,
+                    focusConfirm: false,
+                    confirmButtonText: 'ຕົກລົງ',
+                    confirmButtonColor: 'blue',
+                    cancelButtonText: 'ຍົກເລິກ',
+                    cancelButtonColor: 'red',
+                }).then(function(result){
+                    if (result.isConfirmed){
+                        document.location.href = href;
                     }
-                });
+                })
             });
         });
     </script>
@@ -37,17 +40,17 @@
             <div class=" card-header bg-success text-light text-center">
                 <h2>ລາຍງານຂໍ້ມູນ</h2>
             </div>
-            <table class=" table table-hover table-striped table-bordered text-center mb-0">
-                <thead class=" table-dark" style=" font-size: 20px;">
+            <table class=" table table-hover table-striped table-bordered  mb-0 mt-3">
+                <thead class=" text-white text-center" style=" font-size: 20px;">
                     <tr>
-                        <th>ລຳດັບ</th>
-                        <th>ຊື່ປະເພດສິນຄ້າ</th>
-                        <th>ໝາຍຫດ</th>
-                        <th>ແກ້ໄຂ</th>
-                        <th>ລົບ</th>
+                        <th style="background-color: purple;" >ລຳດັບ</th>
+                        <th style="background-color: purple;" >ຊື່ປະເພດສິນຄ້າ</th>
+                        <th style="background-color: purple;" >ໝາຍຫດ</th>
+                        <th style="background-color: orange;" >ແກ້ໄຂ</th>
+                        <th style="background-color: red;" >ລົບ</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody style=" font-size: 20px;">
                     <?php
 
                     include('../connect.php');
@@ -70,8 +73,8 @@
                             <td><?php echo $a; ?></td>
                             <td><?php echo $data['cate_name'] ?></td>
                             <td><?php echo $data['remark'] ?></td>
-                            <td><a href=""?cate_id=<?php echo $data['cate_id'] ?> class=" btn btn-primary"><i class=" fas fa-edit update"></i>ແກ້ໄຂ</a></td>
-                            <td><a href="./delete_dategories.php?cate_id=<?php echo $data['cate_id'] ?>" class=" btn btn-danger delete" onclick=" return confirm('ທ່ານຕ້ອງການລົບແທ້ບໍ່')"><i class=" fas fa-eraser "></i>ລົບ</a></td>
+                            <td class="text-center"><a href="./update_categories.php?cate_id=<?php echo $data['cate_id'] ?>" class=" btn btn-warning"><i class=" fas fa-cog fa-spin update "></i> ແກ້ໄຂ</a></td>
+                            <td class="text-center"><a href="./delete_categories.php?cate_id=<?php echo $data['cate_id'] ?>" class=" btn btn-danger delete"><i class=" fas fa-trash "></i> ລົບ</a></td>
                         </tr>
 
                     <?php

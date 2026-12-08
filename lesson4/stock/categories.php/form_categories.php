@@ -46,7 +46,7 @@
                 <div class=" card-header bg-info text-white">
                     <h2 class=" text-center">ຟອມປ້ອນຂໍ້ມູນ</h2>
                 </div>
-        
+
                 <div class=" card-body" style="background-color: #7ea6e0;">
                     <form action="">
                         <label for="" class=" mt-3 form-label"> ປະເພດ </label>
@@ -59,14 +59,12 @@
                         </div>
                     </form>
                 </div>
-                <div class=" card-footer" style="background-color: #5a769f;">
-                    <h2 class="text-center">ລາຍງານຂໍ້ມູນ</h2>
+                <div class=" card-footer bg-info">
                     <div class="show"></div>
                 </div>
 
             </div>
         </div>
-    </div>
     </div>
 
 </body>

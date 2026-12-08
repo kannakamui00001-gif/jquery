@@ -1,33 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
-        body{
-            background-color: rgb(103, 95, 95);
+        body {
+            background-color: #282c34;
+            color: white;
         }
     </style>
     <script src="./java/jquery.js"></script>
     <script>
-        $(document).ready(function(){
-            $('.btn_red').click(function(){
-                $('h1').css({"color" : "red"});
+        $(function () {
+            $('.b1').hide();
+            $('.btn1').click(function () {
+                // $('.a1').fadeOut();
+                // $('.b1').fadeToggle();
+                // $('.btn1').click(function(){
+                //     $('.b1').hide();
+                // });
+                if($('.b1').is(':hidden')){
+                    $('.a1').fadeOut();
+                    $('.b1').fadeIn();
+                }else{
+                    $('.b1').fadeOut();
+                }
             });
-            $('.btn_blue').click(function(){
-                $('h1').css({"color" : "blue"});
-            });
-            $('.btn_yellow').click(function(){
-                $('h1').css({"color" : "yellow"});
-            });
+            $('.btn2').dblclick(function () {
+                $('.a1 , .b1').fadeIn();
+            })
+            $('.btn1').hover(function () {
+                $(this).css({ 'background': 'green', 'font-size': '30px' });
+                $('.btn2').fadeTo('slow', 0);
+            },
+                function () {
+                    $(this).css({ 'background': '', 'font-size': '' });
+                    $('.btn2').fadeTo('slow', 1);
+                }
+            );
+            $('.btn2').hover(function () {
+                $(this).css({ 'background': 'blue', 'font-size': '30px' });
+                $('.btn1').fadeTo('slow', 0);
+            },
+                function () {
+                    $(this).css({ 'background': '', 'font-size': '' });
+                    $('.btn1').fadeTo('slow', 1);
+                }
+            );
         });
     </script>
 </head>
+
 <body>
-    <h1>ມື້ນີ້ຜົນຕົກຂ້ອຍຈະນອນ</h1>
-    <button type="button" class="btn btn_red">ສີແດງ</button>
-    <button type="button" class="btn btn_blue">ສິຟ້າ</button>
-    <button type="button" class="btn btn_yellow">ສິເຫຼືອງ</button>
+    <h3 class="a1">ຄ່ອຍໆຫາຍໄປ</h3>
+    <h3 class="b1">ຄ່ອຍໆສະແດງອອກມາ</h3>
+    <button type="button" class="btn1">ຄິກຄັ້ງດຽວ</button>
+    <button type="button" class="btn2">ຄິກສອງຄັ້ງ</button>
 </body>
+
 </html>
