@@ -25,7 +25,7 @@
                         timer: 1500
                     })
                 } else {
-                    $.get('./sava_categories.php', {
+                    $.get('./save_categories.php', {
                             cate_id: cate_id,
                             cate_name: cate_name,
                             remark: remark
