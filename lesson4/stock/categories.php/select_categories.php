@@ -24,8 +24,8 @@
                     confirmButtonColor: 'blue',
                     cancelButtonText: 'ຍົກເລິກ',
                     cancelButtonColor: 'red',
-                }).then(function(result){
-                    if (result.isConfirmed){
+                }).then(function(result) {
+                    if (result.isConfirmed) {
                         document.location.href = href;
                     }
                 })
@@ -43,11 +43,11 @@
             <table class=" table table-hover table-striped table-bordered  mb-0 mt-3">
                 <thead class=" text-white text-center" style=" font-size: 20px;">
                     <tr>
-                        <th style="background-color: purple;" >ລຳດັບ</th>
-                        <th style="background-color: purple;" >ຊື່ປະເພດສິນຄ້າ</th>
-                        <th style="background-color: purple;" >ໝາຍຫດ</th>
-                        <th style="background-color: orange;" >ແກ້ໄຂ</th>
-                        <th style="background-color: red;" >ລົບ</th>
+                        <th class=" bg-success">ລຳດັບ</th>
+                        <th class=" bg-success">ຊື່ປະເພດສິນຄ້າ</th>
+                        <th class=" bg-success">ໝາຍຫດ</th>
+                        <th class=" bg-warning">ແກ້ໄຂ</th>
+                        <th class=" bg-danger">ລົບ</th>
                     </tr>
                 </thead>
                 <tbody style=" font-size: 20px;">

@@ -57,26 +57,26 @@
         <div class="row">
             <div class=" col-md-4"></div>
             <div class=" col-md-4 ">
-                <div class=" card text-white">
-                    <div class=" card-header bg-info text-white">
+                <div class="border-0 card shadow rounded-4 overflow-hidden">
+                    <div class=" border-0 card-header bg-warning text-white">
                         <h2 class=" text-center">ຟອມແກ້ໄຂ</h2>
                     </div>
 
-                    <div class=" card-body" style="background-color: #7ea6e0;">
+                    <div class=" border-0 card-body">
                         <form action="">
-                            <label for="" class=" mt-3 form-label"> ລະຫັດປະເພດສິນຄ້າ </label>
+                            <label for="" class="fw-medium  mt-3 form-label"> ລະຫັດປະເພດສິນຄ້າ </label>
                             <input type="text" name="cate_id" id="" class="cate_id form-control" value="<?php echo $data['cate_id'] ?>" readonly>
-                            <label for="" class=" mt-3 form-label"> ປະເພດສິນຄ້າ </label>
+                            <label for="" class="fw-medium  mt-3 form-label"> ປະເພດສິນຄ້າ </label>
                             <input type="text" name="cate_name" id="" class="cate_name form-control" value="<?php echo $data['cate_name'] ?>">
-                            <label for="" class=" mt-3 form-label"> ຄວາມຄິດເຫັນ </label>
+                            <label for="" class="fw-medium  mt-3 form-label"> ຄວາມຄິດເຫັນ </label>
                             <textarea name="remark" id="" class="remark form-control"><?php echo $data['remark'] ?></textarea>
                             <div class=" mt-3 text-center ">
-                                <a href="./select_categories.php" class=" btn btn-primary" role="button"><i class=" fas fa-arrow-alt-circle-left"></i> ກັບຄືນ</a>
-                                <button type="button" class=" btn btn-info send"><i class=" fas fa-pen"></i>ແກ້ໄຂ</button>
+                                <a href="./select_categories.php" class=" btn btn-outline-danger" role="button"><i class=" fas fa-arrow-alt-circle-left"></i> ກັບຄືນ</a>
+                                <button type="button" class=" btn btn-warning send"><i class=" fas fa-pen"></i>ແກ້ໄຂ</button>
                             </div>
                         </form>
                     </div>
-                    <div class=" card-footer bg-info">
+                    <div class=" border-0 card-footer bg-info d-none">
                         <div class="show"></div>
                     </div>
 
