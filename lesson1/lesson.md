@@ -35,7 +35,7 @@ jQuery ສາມາດ ດາວໂຫຼດໄດ້ຈາກ https://jquery.co
 
 ```java
 <script>
-    $(document).ready(function)(){
+    $(document).ready(function(){
         // ຂຽນ script ລະຫວ່າງນີ້......
     });
 </script>
@@ -45,7 +45,7 @@ jQuery ສາມາດ ດາວໂຫຼດໄດ້ຈາກ https://jquery.co
 
 ```java
 <script>
-    $(function)(){
+    $(function(){
         // ຂຽນ script ລະຫວ່າງນີ້......
     });
 </script>
@@ -74,6 +74,32 @@ jQuery ສາມາດ ດາວໂຫຼດໄດ້ຈາກ https://jquery.co
         </body>
 </html>
 ```
+# **5 ຮູບແບບຄຳສັ່ງພື້ນຖານຂອງພາສາ jquery** 
+    jquery ອອກແບບມາໃຫ້ເລືອກເອົາ HTML element ໝາຍເຖີງ tag ຂອງ html ແລະ ກຳນົດ action ໃຫ້ກັບຕົວເຮົາເລືອກນັ້ນ ເຊີ່ງມີຮູບແບບດັ່ງນີ້ : 
+    
+        $("selector").action()
+        
+        $ ເປັນເຄື່ອງໝາຍເຂົ້າເຖີງ jquery 
+        selector ຄື່ສ່ວນທີ່ເລືອກ
+        action ຄືຕົວກຳນົດ selector ທຳງານ.
+        
+        - ການເລືອກ tag element 
+            $('p')             ເລືອກ tag p ທັງໝົດ
+            
+        - ການເລືອກ class 
+            $('.test')        ເລືອກ tag ທັ້ງໝົດທີ່ເປັນ class test 
+        
+        - ການເລຶອກ id 
+            $('#text')      ເລືອກ tab ທັ້ງໝົດທີ່ເປັນ id ຊື່ວ່າ test 
+            
+        + ການເລືອກໃນຮູບແບບຕ່າງໆ
+    
+        - $('*') 	ໝາຍເຖິງການເລືອກທັງໝົດຂອງ element
+        - $(this) 	ໝາຍເຖິງເລືອກຂໍ້ມູນໃນ tag ທີ່ນີ້ ເຊັ້ນ button
+        - $('p.text') 	ໝາຍເຖິງການລະບຸ ຊື່ແທັກ ພ້ອງກັບຊື່ class
+        - $('#new,$new1')	ໝາຍເຖິງການເລຶອກ id ເພື່ອໃຫ້ເຮັດຽວກພ້ອມກັນ 2 ຕົວຂື້ນໄປ
+
+
 ## **ຕົ່ວຢ່າງ 1**
 
      1 ເຮົາມີຂໍ້ມູນຄື : 
