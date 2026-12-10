@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../fontawesome-free-7.3.1-web/css/all.min.css">
+    <script src="../java/jquery.js"></script>
+    <script src="../java/alert.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('.send').click(function(e) {
+                e.preventDefault();
+                var pro_id = $('.pro_id').val().trim();
+                var cate_id = $('.cate_id').val().trim();
+                var pro_name = $('.pro_name').val().trim();
+                var qty = $('.qty').val().trim();
+                var sprice = $('.sprice').val().trim();
+                var bprice = $('.bprice').val().trim();
+                var remark = $('.remark').val().trim();
+
+                if (!pro_id) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ບໍ່ສາມາດບັນທຶກຂໍ້ມູນໄດ້',
+                        text: 'ກະລຸນາປ້ອນລະຫັດສິນຄ້າ',
+                        confirmButtonText: 'OK',
+                        width: '300px'
+                    })
+                } else if (!cate_id) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ບໍ່ສາມາດບັນທຶກຂໍ້ມູນໄດ້',
+                        text: 'ກະລຸນາເລືອກປະເພດສິນຄ້າ',
+                        confirmButtonText: 'OK',
+                        width: '300px'
+                    })
+                } else if (!pro_name) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ບໍ່ສາມາດບັນທຶກຂໍ້ມູນໄດ້',
+                        text: 'ກະລຸນາຊື່ປະເພດສິນຄ້າ',
+                        confirmButtonText: 'OK',
+                        width: '300px'
+                    })
+                } else if (!qty) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ບໍ່ສາມາດບັນທຶກຂໍ້ມູນໄດ້',
+                        text: 'ກະລຸນາປ້ອນຈຳນວນ',
+                        confirmButtonText: 'OK',
+                        width: '300px'
+                    })
+                } else if (!bprice) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ບໍ່ສາມາດບັນທຶກຂໍ້ມູນໄດ້',
+                        text: 'ກະລຸນາປ້ອນລາຄາຊື້',
+                        confirmButtonText: 'OK',
+                        width: '300px'
+                    })
+                } else if (!sprice) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'ບໍ່ສາມາດບັນທຶກຂໍ້ມູນໄດ້',
+                        text: 'ກະລຸນາປ້ອນລາຄາຂາຍ',
+                        confirmButtonText: 'OK',
+                        width: '300px'
+                    })
+                } else {
+                    $.get('./save_products.php', {
+                            pro_id: pro_id,
+                            cate_id: cate_id,
+                            pro_name: pro_name,
+                            qty: qty,
+                            bprice: bprice,
+                            sprice: sprice,
+                            remark: remark
+                        },
+                        function(output) {
+                            $('.show').html(output);
+                        }
+                    )
+                }
+            });
+        });
+    </script>
+</head>
+
+<body style="background-color: salmon; ">
+    <?php
+    include('../connect.php');
+    /**
+     * @var mysqli $conn
+     */
+    $pro_id = $_GET['pro_id'];
+    $sql = "select c.cate_name , c.cate_id , p.pro_id , p.pro_name , p.qty , p.bprice , p.sprice , p.remark from products p , categories c where p.cate_id = c.cate_id and pro_id = '$pro_id'";
+    $select = mysqli_query($conn, $sql);
+
+    $data1 = mysqli_fetch_array($select)
+
+
+    ?>
+    <div class=" container-fluid py-5 ">
+        <div class="row">
+            <div class=" col-md-4"></div>
+            <div class=" col-md-4">
+                <div class=" border-0 card shadow rounded-4 overflow-hidden">
+                    <div class="card-header bg-warning">
+                        <h2 class=" text-center">ຟອມແກ້ໄຂຂໍ້ມູນ</h2>
+                    </div>
+                    <div class=" border-0 card-body">
+                        <form action="" onsubmit=" return false">
+                            <div class=" row">
+                                <div class=" col-md-6">
+                                    <label for="" class=" fw-medium mt-3 form-label">ລະຫັດສິນຄ້າ</label>
+                                    <input type="number" name="pro_id" id="" class=" pro_id form-control" value="<?php echo $data1['pro_id']; ?>" readonly>
+                                    <label for="" class=" fw-medium mt-3 form-label">ປະເພດສິນຄ້າ</label>
+                                    <select name="cate_id" id="" class="cate_id form-select">
+                                        <option value="<?php echo $data1['cate_id']; ?>"><?php echo $data1['cate_name']; ?></option>
+                                        <?php
+                                        include('../connect.php');
+                                        /**
+                                         * @var mysqli $conn
+                                         */
+                                        $pro_id = $_GET['pro_id'];
+                                        $sql = "select * from categories";
+                                        $select = mysqli_query($conn, $sql);
+                                        while($data = mysqli_fetch_array($select)){
+
+                                        
+                                        ?>
+                                        <option value="<?php echo $data['cate_id']; ?>"><?php echo $data['cate_name']; ?></option>
+                                        <?php }; ?>
+                                    </select>
+                                    <label for="" class=" fw-medium mt-3 form-label">ຊື່ສິນຄ້າ</label>
+                                    <input type="text" name="pro_name" id="" class=" pro_name form-control" value="<?php echo $data1['pro_name']; ?>">
+                                </div>
+                                <div class=" col-md-6">
+                                    <label for="" class=" fw-medium mt-3 form-label">ຈຳນວນ</label>
+                                    <input type="number" name="qty" id="" class=" qty form-control" value="<?php echo $data1['qty']; ?>">
+                                    <label for="" class=" fw-medium mt-3 form-label">ລາຄາຊື້</label>
+                                    <input type="number" name="bprice" id="" class=" bprice form-control" value="<?php echo $data1['bprice']; ?>">
+                                    <label for="" class=" fw-medium mt-3 form-label">ລາຄາຂາຍ</label>
+                                    <input type="number" name="sprice" id="" class=" sprice form-control" value="<?php echo $data1['sprice']; ?>">
+                                </div>
+                            </div>
+                            <label for="" class=" fw-medium mt-3 form-label">ຄວາມຄິດເຫັນ</label>
+                            <textarea name="remark" id="" class="remark form-control"><?php echo $data1['remark']; ?></textarea>
+                            <div class=" py-3 d-flex justify-content-center gap-3">
+                                <a href="./select_products.php" class=" btn btn-outline-primary" role="button"><i class=" fas fa-arrow-circle-left   me-1 "></i>ເກັບຄືນ</a>
+                                <button type="button" class=" btn btn-warning send"><i class=" fas fa-pen me-1 "></i>ແກ້ໄຂ</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class=" card-footer border-0">
+                        <div class="show"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
