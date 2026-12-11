@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./java/jquery.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('h1').hover(function () {
+                    // over
+                    $(this).css({'background' : 'red' , 'font-size' : '50px'});
+                }, function () {
+                    // out
+                    $(this).css({'background' : 'pink' , 'font-size' : ''});
+                }
+            );
+        });
+    </script>
+</head>
+<body>
+    <h1>ການນຳໃຊ້ Mouse Event</h1>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./fontawesome-free-7.3.1-web/css/all.min.css">
+    <script src="./java/jquery.js"></script>
+    <script src="./java/alert.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.send').click(function (e) { 
+                e.preventDefault();
+            var room_id = $('.room_id').val();
+            var room_name = $('.room_name').val();
+            var price = $('.price').val();
+            var status = $('input[name="status"]:checked').val();
+            if(!room_id){
+                Swal.fire({
+                  icon: 'error',
+                  title: 'ບໍ່ສຳມາດບັນທຶກຂໍ້ມູນໄດ້',
+                  text: 'ກະລຸນາປ້ອນເບີຫ້ອງ',
+                })
+            }
+            else if(!room_name){
+                Swal.fire({
+                  icon: 'error',
+                  title: 'ບໍ່ສຳມາດບັນທຶກຂໍ້ມູນໄດ້',
+                  text: 'ກະລຸນາເລືອກປະເພດຫ້ອງ',
+                })
+            }
+            else if(!price){
+                Swal.fire({
+                  icon: 'error',
+                  title: 'ບໍ່ສຳມາດບັນທຶກຂໍ້ມູນໄດ້',
+                  text: 'ກະລຸນາເລືອກລາຄາຫ້ອງ',
+                })
+            }
+            else if(!status){
+                Swal.fire({
+                  icon: 'error',
+                  title: 'ບໍ່ສຳມາດບັນທຶກຂໍ້ມູນໄດ້',
+                  text: 'ກະລຸນາເລືອກສະຖານະຫ້ອງ',
+                })
+            }else{
+                $.get('./get30.php',{
+                    room_id : room_id,
+                    room_name : room_name,
+                    price : price,
+                    status : status
+                },
+                function(output){
+                    $('.show').html(output);
+                }
+            );
+            }
+            });
+            $('.reset').click(function (e) { 
+                e.preventDefault();
+                var room_id = $('.room_id').val("");
+            var room_name = $('.room_name').val("");
+            var price = $('.price').val("");
+            var status = $('input[name="status"]').prop('checked',false).val();
+            $('.show').html("");
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-4"></div>
+            <div class="col-md-4">
+                <div class="card shadow rounded-4 overflow-hidden">
+            <div class="card-header text-center bg-info">
+                <h2>ຟອມປ້ອນຂໍ້ມູນ</h2>
+            </div>
+            <div class="card-body">
+                <label for="" class=" fw-medium mt-3 form-label">ເລກຫ້ອງ</label>
+                <input type="text" name="room_id" id="" class="room_id form-control" placeholder="ກະລຸນາປ້ອນເບີຫ້ອງ">
+                <label for="" class=" fw-medium mt-3 form-label">ປະເພດຫ້ອງ</label>
+                <select name="room_name" id="" class="room_name form-select">
+                    <option value="">ກະລຸນາເລືອກປະເພດຫ້ອງ</option>
+                    <option value="ຫ້ອງດີ">ຫ້ອງດີ</option>
+                    <option value="ຫ້ອງກາງ">ຫ້ອງກາງ</option>
+                    <option value="ຫ້ອງບໍ່ດີ">ຫ້ອງບໍ່ດີ</option>
+                </select>
+                <label for="" class=" fw-medium mt-3 form-label">ລາຄາຫ້ອງ</label>
+                <select name="price" id="" class="price form-select">\
+                    <option value="">ກະລຸນາເລືອກລາຄາຫ້ອງ</option>
+                    <option value="5000000">5000000</option>
+                    <option value="500000">500000</option>
+                    <option value="50000">50000</option>
+                </select>
+                <label for="" class=" fw-medium mt-3 form-label">ສະຖານະຫ້ອງ</label>
+                <input type="radio" name="status" id="" value="ວ່າງ"> ວ່າງ
+                <input type="radio" name="status" id="" value="ບໍ່ວ່າງ"> ບໍ່ວ່າງ
+                <div class=" d-flex justify-content-center">
+                    <button type="button" class="btn btn-outline-danger reset">ລົບຂໍ້ມູນ</button>
+                    <button type="button" class="btn btn-info send">ບັນທຶກ</button>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="show"></div>
+            </div>
+        </div>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>
