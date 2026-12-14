@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./java/jquery.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.btn1').click(function (e) { 
+                e.preventDefault();
+                $('.a1').hide();
+            });
+            $('.btn2').dblclick(function (e) { 
+                e.preventDefault();
+                $('.b1').hide();
+            });
+        });
+    </script>
+</head>
+<body>
+    <p class="a1">ຄິກຄັ້ງດຽວ</p>
+    <p class="b1">ຄິກສອງຄັ້ງ</p>
+    <button class="btn1">click</button>
+    <button class="btn2">dblclick</button>
+</body>
+</html>

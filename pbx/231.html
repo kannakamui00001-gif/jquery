@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./java/jquery.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('.a').click(function (e) { 
+                e.preventDefault();
+                $('p').fadeIn();
+            });
+            $('.b').click(function (e) { 
+                e.preventDefault();
+                $('p').fadeOut();
+            });
+        });
+    </script>
+</head>
+<body>
+    <p>ການນຳໃຊ້ fadeout ແລະ fadeIn</p>
+    <button class="a">fadeIn</button>
+    <button class="b">fadeout</button>
+</body>
+</html>
