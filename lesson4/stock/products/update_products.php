@@ -13,15 +13,15 @@
         $(document).ready(function() {
             $('.send').click(function(e) {
                 e.preventDefault();
-                var pro_id = $('.pro_id').val().trim();
+                var prod_id = $('.prod_id').val().trim();
                 var cate_id = $('.cate_id').val().trim();
-                var pro_name = $('.pro_name').val().trim();
+                var prod_name = $('.prod_name').val().trim();
                 var qty = $('.qty').val().trim();
                 var sprice = $('.sprice').val().trim();
                 var bprice = $('.bprice').val().trim();
                 var remark = $('.remark').val().trim();
 
-                if (!pro_id) {
+                if (!prod_id) {
                     Swal.fire({
                         icon: 'error',
                         title: 'ບໍ່ສາມາດບັນທຶກຂໍ້ມູນໄດ້',
@@ -37,7 +37,7 @@
                         confirmButtonText: 'OK',
                         width: '300px'
                     })
-                } else if (!pro_name) {
+                } else if (!prod_name) {
                     Swal.fire({
                         icon: 'error',
                         title: 'ບໍ່ສາມາດບັນທຶກຂໍ້ມູນໄດ້',
@@ -71,9 +71,9 @@
                     })
                 } else {
                     $.get('./save_products.php', {
-                            pro_id: pro_id,
+                            prod_id: prod_id,
                             cate_id: cate_id,
-                            pro_name: pro_name,
+                            prod_name: prod_name,
                             qty: qty,
                             bprice: bprice,
                             sprice: sprice,
@@ -95,8 +95,8 @@
     /**
      * @var mysqli $conn
      */
-    $pro_id = $_GET['pro_id'];
-    $sql = "select c.cate_name , c.cate_id , p.pro_id , p.pro_name , p.qty , p.bprice , p.sprice , p.remark from products p , categories c where p.cate_id = c.cate_id and pro_id = '$pro_id'";
+    $prod_id = $_GET['prod_id'];
+    $sql = "select c.cate_name , c.cate_id , p.prod_id , p.prod_name , p.qty , p.bprice , p.sprice , p.remark from products p , categories c where p.cate_id = c.cate_id and prod_id = '$prod_id'";
     $select = mysqli_query($conn, $sql);
 
     $data1 = mysqli_fetch_array($select)
@@ -116,7 +116,7 @@
                             <div class=" row">
                                 <div class=" col-md-6">
                                     <label for="" class=" fw-medium mt-3 form-label">ລະຫັດສິນຄ້າ</label>
-                                    <input type="number" name="pro_id" id="" class=" pro_id form-control" value="<?php echo $data1['pro_id']; ?>" readonly>
+                                    <input type="number" name="prod_id" id="" class=" prod_id form-control" value="<?php echo $data1['prod_id']; ?>" readonly>
                                     <label for="" class=" fw-medium mt-3 form-label">ປະເພດສິນຄ້າ</label>
                                     <select name="cate_id" id="" class="cate_id form-select">
                                         <option value="<?php echo $data1['cate_id']; ?>"><?php echo $data1['cate_name']; ?></option>
@@ -125,7 +125,7 @@
                                         /**
                                          * @var mysqli $conn
                                          */
-                                        $pro_id = $_GET['pro_id'];
+                                        $prod_id = $_GET['prod_id'];
                                         $sql = "select * from categories";
                                         $select = mysqli_query($conn, $sql);
                                         while($data = mysqli_fetch_array($select)){
@@ -136,7 +136,7 @@
                                         <?php }; ?>
                                     </select>
                                     <label for="" class=" fw-medium mt-3 form-label">ຊື່ສິນຄ້າ</label>
-                                    <input type="text" name="pro_name" id="" class=" pro_name form-control" value="<?php echo $data1['pro_name']; ?>">
+                                    <input type="text" name="prod_name" id="" class=" prod_name form-control" value="<?php echo $data1['prod_name']; ?>">
                                 </div>
                                 <div class=" col-md-6">
                                     <label for="" class=" fw-medium mt-3 form-label">ຈຳນວນ</label>

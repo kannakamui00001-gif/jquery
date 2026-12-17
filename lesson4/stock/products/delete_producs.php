@@ -4,10 +4,10 @@ include('../connect.php');
 /**
  * @var mysqli $conn
  */
-$pro_id = $_GET['pro_id'];
+$prod_id = $_GET['prod_id'];
 
 $delete = mysqli_query($conn ,
-"delete from products where pro_id = '$pro_id'"
+"delete from products where prod_id = '$prod_id'"
 );
 
 if ($delete) {
