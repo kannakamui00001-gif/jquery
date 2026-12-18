@@ -11,6 +11,7 @@ $prod_name = $_GET['prod_name'];
 $bprice = $_GET['bprice'];
 $sprice = $_GET['sprice'];
 $remark = $_GET['remark'];
+
 $sql = "update products set 
 cate_id = '$cate_id',
 prod_name = '$prod_name',
@@ -34,7 +35,7 @@ if (!$insert) {
             location = './form_products.php'
             }
         })
-    </>
+    </script>
     ";
 } else {
     echo "
