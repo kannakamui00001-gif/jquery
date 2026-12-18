@@ -11,6 +11,18 @@
     <script src="../java/alert.js"></script>
     <script>
         $(document).ready(function() {
+
+            $('.search').keyup(function() {
+                var search = $('.search').val();
+                $.get('./data_search.php', {
+                        search: search
+                    },
+                    function(output) {
+                        $('.table').html(output);
+                    }
+                );
+            });
+
             $('.delete').click(function(e) {
                 e.preventDefault();
                 const link = $(this).attr('href');
@@ -41,6 +53,9 @@
             <div class=" card-body">
                 <div class="mb-3 d-flex justify-content-center">
                     <a href="./form_products.php" class=" btn btn-info"><i class="fas fa-add"></i>ເພີ່ມຂໍ້ມູນ</a>
+                </div>
+                <div class=" mt-3 mb-3">
+                    <input type="text" name="" id="" class="search form-control text-center" placeholder="ຄົ້ນຫາຂໍ້ມູມ">
                 </div>
                 <div>
                     <table class=" table table-striped table-hover table-bordered table-sm">
@@ -79,8 +94,8 @@
                                     <td><?php echo $data['cate_name']; ?></td>
                                     <td><?php echo $data['prod_name']; ?></td>
                                     <td><?php echo $data['qty']; ?></td>
-                                    <td><?php echo number_format($data['bprice'],0); ?> ກີບ</td>
-                                    <td><?php echo number_format($data['sprice'],0); ?> ກີບ</td>
+                                    <td><?php echo number_format($data['bprice'], 0); ?> ກີບ</td>
+                                    <td><?php echo number_format($data['sprice'], 0); ?> ກີບ</td>
                                     <td><?php echo $data['remark']; ?></td>
                                     <td><a href="./update_products.php?prod_id=<?php echo $data['prod_id']; ?>" class=" btn btn-warning"><i class="fas fa-cog fa-spin me-1"></i>ແກ້ໄຂ</a></td>
                                     <td><a href="./delete_producs.php?prod_id=<?php echo $data['prod_id']; ?>" class=" btn btn-danger delete"><i class="fas fa-trash me-1"></i>ລົບ</a></td>
