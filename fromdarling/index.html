@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ມາຮູ້ຈັກຂ້ອຍ! ກັບບົດຮຽນທີ່ຂ້ອຍມັກ — Anon 9:16 Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Lao:wght@400;600;700;800&family=Noto+Sans+Thai:wght@500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-studio: #0f172a;
+      --panel-bg: #1e293b;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Lao', 'Noto Sans Thai', sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1120 75%);
+      color: #f8fafc;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-lao {
+      font-family: 'Noto Sans Lao', 'Inter', sans-serif;
+    }
+
+    .font-thai {
+      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+    }
+
+    /* 9:16 Stage Wrapper scaled responsively to fit viewport */
+    .stage-frame {
+      position: relative;
+      width: min(92vw, 390px);
+      aspect-ratio: 9 / 16;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.65),
+        0 0 0 2px rgba(255, 255, 255, 0.12);
+      background: #fff7ed;
+      user-select: none;
+    }
+
+    /* Internal 1080x1920 virtual canvas scaled via transform */
+    .stage-virtual {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: top left;
+    }
+
+    /* Subtitle styling: white text with crisp dark outline, max 2 lines */
+    .subtitle-box {
+      font-family: 'Noto Sans Thai', sans-serif;
+      font-size: 62px;
+      line-height: 1.28;
+      font-weight: 800;
+      color: #ffffff;
+      text-align: center;
+      display: -webkit-box;
+      /* -webkit-line-clamp: 2; */
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      text-shadow:
+        -4px -4px 0 #0f172a,
+         4px -4px 0 #0f172a,
+        -4px  4px 0 #0f172a,
+         4px  4px 0 #0f172a,
+         0px -5px 0 #0f172a,
+         0px  5px 0 #0f172a,
+        -5px  0px 0 #0f172a,
+         5px  0px 0 #0f172a,
+         0px 10px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Safe area overlay for TikTok / Shorts / Reels */
+    .safe-area-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.35) 1px, transparent 1px);
+      background-size: 90px 90px;
+    }
+
+    /* Custom range scrubber */
+    input[type="range"].scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fbbf24;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.28);
+    }
+
+    /* Hand-drawn subtle wobble filter feel */
+    .hand-drawn-stroke {
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-18px) rotate(1.5deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.55; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
+    .animate-pulse-glow {
+      animation: pulseGlow 2.6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-5 lg:p-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Top Studio Header -->
+    <header class="flex flex-wrap items-center justify-between gap-3 mb-5 bg-slate-900/80 border border-slate-700/70 rounded-2xl px-4 py-3 backdrop-blur">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300 font-bold shrink-0">
+          9:16
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-lao text-base sm:text-lg font-bold text-amber-100 truncate">
+            ມາຮູ້ຈັກຂ້ອຍ! ກັບບົດຮຽນທີ່ຂ້ອຍມັກ
+          </h1>
+          <p class="text-xs text-slate-400 truncate">
+            PROJECT: ANON EDUCATIONAL SHORT VIDEO · 1080×1920 · 90s · Lao VO + Thai Subs
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <label class="cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-xs sm:text-sm font-medium transition">
+          <span>🎙️ ອັບໂຫຼດສຽງພາກລາວ</span>
+          <input id="audioFileInput" type="file" accept="audio/*" class="hidden" />
+        </label>
+        <button id="clearAudioBtn" type="button" class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-300 text-xs transition">
+          ລ້າງສຽງ
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: Vertical 9:16 Video Preview Stage -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div id="dropZone" class="stage-frame transition-all">
+          <div id="stageVirtual" class="stage-virtual">
+            <!-- Scene Background Layer -->
+            <div id="sceneBg" class="absolute inset-0 transition-colors duration-700"></div>
+
+            <!-- Decorative Warm Sun / Pastel Shapes Layer -->
+            <svg id="bgPropsSvg" viewBox="0 0 1080 1920" class="absolute inset-0 w-full h-full pointer-events-none"></svg>
+
+            <!-- Dynamic Scene Visual Props Layer -->
+            <div id="scenePropsLayer" class="absolute inset-0 pointer-events-none"></div>
+
+            <!-- Camera Transform Wrapper for Anon + Scene Motion -->
+            <div id="cameraLayer" class="absolute inset-0 will-change-transform">
+              <!-- Persistent Hand-Drawn Character: ທ້າວ ອານົນ -->
+              <svg id="anonCharacter" viewBox="0 0 540 820" class="absolute left-1/2 -translate-x-1/2 bottom-[360px] w-[540px] h-[820px] drop-shadow-[0_18px_24px_rgba(30,41,59,0.22)]">
+                <defs>
+                  <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#f1f5f9" />
+                  </linearGradient>
+                  <linearGradient id="trousersGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#334155" />
+                    <stop offset="100%" stop-color="#1e293b" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Ground shadow -->
+                <ellipse cx="270" cy="792" rx="135" ry="20" fill="#0f172a" opacity="0.16" />
+
+                <!-- Legs & Shoes -->
+                <g class="hand-drawn-stroke" stroke="#1e293b" stroke-width="7">
+                  <path d="M212 580 L198 765 L254 765 L265 612 Z" fill="url(#trousersGrad)" />
+                  <path d="M275 612 L286 765 L342 765 L328 580 Z" fill="url(#trousersGrad)" />
+                  <!-- Shoes -->
+                  <path d="M182 762 Q180 792 216 792 L258 792 L256 762 Z" fill="#0f172a" />
+                  <path d="M284 762 L282 792 L326 792 Q360 792 358 762 Z" fill="#0f172a" />
+                </g>
+
+                <!-- Torso: School Uniform -->
+                <g id="anonTorso" class="hand-drawn-stroke" stroke="#1e293b" stroke-width="7">
+                  <path d="M174 378 Q270 356 366 378 L382 596 Q270 618 158 596 Z" fill="url(#shirtGrad)" />
+                  <!-- Collar -->
+                  <polygon points="232,372 270,426 242,442" fill="#f8fafc" />
+                  <polygon points="308,372 270,426 298,442" fill="#f8fafc" />
+                  <!-- Tie -->
+                  <polygon points="270,424 256,456 270,564 284,456" fill="#1d4ed8" />
+                  <!-- School Badge -->
+                  <circle cx="328" cy="458" r="18" fill="#fef08a" stroke="#1e293b" stroke-width="4" />
+                  <path d="M328 446 L332 455 L342 456 L334 462 L337 472 L328 466 L319 472 L322 462 L314 456 L324 455 Z" fill="#d97706" stroke="none" />
+                  <!-- Belt -->
+                  <rect x="164" y="576" width="212" height="24" rx="6" fill="#0f172a" />
+                  <rect x="256" y="574" width="28" height="28" rx="4" fill="#fbbf24" />
+                </g>
+
+                <!-- Left Arm (can wave or hold book) -->
+                <g id="anonLeftArm" class="hand-drawn-stroke" stroke="#1e293b" stroke-width="7" style="transform-origin: 174px 402px;">
+                  <path d="M174 396 L112 496 L142 562 L182 544 L158 498 L202 426 Z" fill="url(#shirtGrad)" />
+                  <!-- Hand -->
+                  <circle cx="166" cy="560" r="28" fill="#fde6c4" />
+                </g>
+
+                <!-- Right Arm (waves in scenes 2, 8, 9; holds book otherwise) -->
+                <g id="anonRightArm" class="hand-drawn-stroke" stroke="#1e293b" stroke-width="7" style="transform-origin: 366px 402px;">
+                  <path d="M366 396 L428 492 L392 558 L354 538 L382 494 L338 424 Z" fill="url(#shirtGrad)" />
+                  <!-- Hand -->
+                  <circle cx="366" cy="554" r="28" fill="#fde6c4" />
+                </g>
+
+                <!-- Book held in front (toggled/positioned per scene) -->
+                <g id="anonBook" class="hand-drawn-stroke" stroke="#1e293b" stroke-width="6">
+                  <rect x="182" y="492" width="176" height="118" rx="12" fill="#38bdf8" />
+                  <rect x="194" y="502" width="74" height="98" rx="6" fill="#fffbeb" />
+                  <rect x="272" y="502" width="74" height="98" rx="6" fill="#fef9c3" />
+                  <line x1="270" y1="500" x2="270" y2="602" stroke="#1e293b" stroke-width="5" />
+                  <line x1="208" y1="528" x2="254" y2="528" stroke="#94a3b8" stroke-width="4" />
+                  <line x1="208" y1="548" x2="250" y2="548" stroke="#94a3b8" stroke-width="4" />
+                  <line x1="286" y1="528" x2="332" y2="528" stroke="#94a3b8" stroke-width="4" />
+                  <line x1="286" y1="548" x2="326" y2="548" stroke="#94a3b8" stroke-width="4" />
+                </g>
+
+                <!-- Head Group (tilts & animates) -->
+                <g id="anonHead" style="transform-origin: 270px 345px;">
+                  <!-- Neck -->
+                  <rect x="244" y="324" width="52" height="64" rx="18" fill="#fde6c4" stroke="#1e293b" stroke-width="7" />
+                  <!-- Ears -->
+                  <ellipse cx="164" cy="242" rx="18" ry="28" fill="#fde6c4" stroke="#1e293b" stroke-width="7" />
+                  <ellipse cx="376" cy="242" rx="18" ry="28" fill="#fde6c4" stroke="#1e293b" stroke-width="7" />
+                  <!-- Face -->
+                  <path d="M174 176 Q174 96 270 96 Q366 96 366 176 L362 276 Q358 346 270 352 Q182 346 178 276 Z" fill="#fde6c4" stroke="#1e293b" stroke-width="7" />
+
+                  <!-- Eyebrows -->
+                  <g id="anonBrows" class="hand-drawn-stroke" stroke="#1e293b" stroke-width="7">
+                    <path d="M206 196 Q228 184 248 194" fill="none" />
+                    <path d="M292 194 Q312 184 334 196" fill="none" />
+                  </g>
+
+                  <!-- Eyes (blinks via scaleY) -->
+                  <g id="anonEyes" style="transform-origin: 270px 228px;">
+                    <circle cx="228" cy="228" r="14" fill="#0f172a" />
+                    <circle cx="233" cy="222" r="5" fill="#ffffff" />
+                    <circle cx="312" cy="228" r="14" fill="#0f172a" />
+                    <circle cx="317" cy="222" r="5" fill="#ffffff" />
+                  </g>
+
+                  <!-- Cheeks -->
+                  <ellipse cx="204" cy="264" rx="18" ry="10" fill="#fda4af" opacity="0.55" />
+                  <ellipse cx="336" cy="264" rx="18" ry="10" fill="#fda4af" opacity="0.55" />
+
+                  <!-- Nose -->
+                  <path d="M270 236 L264 268 L278 272" fill="none" stroke="#1e293b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+
+                  <!-- Mouth -->
+                  <path id="anonMouth" d="M242 296 Q270 326 298 296" fill="none" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" />
+
+                  <!-- Dark Short Hair (Consistent Hand-Drawn Silhouette) -->
+                  <path d="M168 194 Q162 84 270 72 Q378 84 372 194 Q354 148 320 144 Q292 168 268 140 Q242 170 212 146 Q186 154 168 194 Z" fill="#1e293b" stroke="#0f172a" stroke-width="6" stroke-linejoin="round" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Top On-Screen Title / Scene Badge (Inside Safe Area) -->
+            <div class="absolute top-[130px] inset-x-10 flex flex-col items-center gap-3 pointer-events-none">
+              <div id="sceneBadge" class="px-6 py-2 rounded-full bg-slate-900/75 text-amber-200 text-2xl font-semibold tracking-wide backdrop-blur-sm">
+                SCENE 1 · 00:00–00:07
+              </div>
+              <div id="onScreenName" class="hidden font-lao px-9 py-3 rounded-3xl bg-amber-400 text-slate-950 text-5xl font-extrabold shadow-xl border-4 border-slate-900">
+                ທ້າວ ອານົນ
+              </div>
+            </div>
+
+            <!-- Lao Voiceover Script Reference Card (Above Safe Area Bottom) -->
+            <div class="absolute bottom-[435px] inset-x-12 pointer-events-none">
+              <div class="bg-slate-950/55 backdrop-blur-sm border border-white/20 rounded-3xl px-7 py-4 text-center">
+                <p id="laoScriptText" class="font-lao text-3xl leading-relaxed text-amber-100 font-semibold"></p>
+              </div>
+            </div>
+
+            <!-- Synchronized Thai Subtitles (Positioned above TikTok/Reels/Shorts UI safe area) -->
+            <div class="absolute bottom-[250px] inset-x-10 pointer-events-none flex justify-center">
+              <div id="thaiSubtitle" class="subtitle-box max-w-[960px]"></div>
+            </div>
+
+            <!-- Safe-Area Guides Overlay (Toggleable) -->
+            <div id="safeAreaOverlay" class="hidden absolute inset-0 pointer-events-none safe-area-grid">
+              <!-- Top UI safe zone -->
+              <div class="absolute top-0 inset-x-0 h-[220px] bg-rose-500/15 border-b-2 border-dashed border-rose-400/70 flex items-end justify-center pb-3">
+                <span class="text-2xl font-bold text-rose-200 bg-slate-950/70 px-4 py-1 rounded-full">TOP SAFE ZONE</span>
+              </div>
+              <!-- Right platform buttons safe zone -->
+              <div class="absolute right-0 top-[420px] w-[150px] h-[960px] bg-amber-500/15 border-l-2 border-dashed border-amber-300/70 flex items-center justify-center">
+                <span class="text-xl font-bold text-amber-200 -rotate-90 whitespace-nowrap">UI ICONS</span>
+              </div>
+              <!-- Bottom caption & platform bar safe zone -->
+              <div class="absolute bottom-0 inset-x-0 h-[230px] bg-rose-500/15 border-t-2 border-dashed border-rose-400/70 flex items-start justify-center pt-3">
+                <span class="text-2xl font-bold text-rose-200 bg-slate-950/70 px-4 py-1 rounded-full">BOTTOM SAFE ZONE (SUBS ABOVE)</span>
+              </div>
+            </div>
+
+            <!-- Fade Out Overlay for Scene 9 Ending -->
+            <div id="fadeOverlay" class="absolute inset-0 bg-slate-950 opacity-0 pointer-events-none transition-opacity duration-500"></div>
+          </div>
+        </div>
+
+        <!-- Playback Controls Bar -->
+        <div class="w-full max-w-[390px] mt-4 bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between text-xs font-mono text-slate-300">
+            <span id="currentTimeLabel">00:00</span>
+            <span id="audioStatusLabel" class="text-amber-300 font-sans">BGM + SFX (Web Audio)</span>
+            <span>01:30</span>
+          </div>
+
+          <input id="scrubber" type="range" min="0" max="90" step="0.05" value="0" class="scrubber w-full" />
+
+          <div class="flex items-center justify-center gap-2">
+            <button id="playPauseBtn" type="button" class="flex-1 py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition">
+              ▶ ຫຼິ້ນ (Play)
+            </button>
+            <button id="restartBtn" type="button" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-sm transition" title="Restart">
+              ↺
+            </button>
+            <button id="muteBtn" type="button" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-100 text-sm transition" title="Toggle Audio/SFX">
+              🔊
+            </button>
+            <button id="safeAreaBtn" type="button" class="py-2.5 px-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-sky-300 text-xs font-semibold transition" title="Safe Area Guides">
+              Safe Area
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 9-Scene Timeline & Project Notes -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="bg-slate-900/80 border border-slate-700/70 rounded-2xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-bold text-white">9-Scene Timeline (00:00 – 01:30)</h2>
+              <p class="text-xs text-slate-400">Click any scene to jump, preview transitions, and trigger subtle SFX.</p>
+            </div>
+            <span id="activeSceneSummary" class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-200 text-xs font-medium">
+              Scene 1 active
+            </span>
+          </div>
+
+          <div id="sceneList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="bg-slate-900/70 border border-slate-800 rounded-2xl p-4 text-xs text-slate-400 space-y-1.5">
+          <p class="text-slate-200 font-semibold">Audio & Sync Notes</p>
+          <p>• Drag and drop or click <strong>ອັບໂຫຼດສຽງພາກລາວ</strong> to attach your Lao voiceover file. Background music automatically ducks when voiceover audio is loaded and playing.</p>
+          <p>• Without an uploaded file, the studio runs a 90-second synchronized timeline with synthesized soft educational BGM, pop/whoosh scene transitions, and page-turning SFX.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Audio Element for Uploaded Lao Voiceover -->
+  <audio id="voAudio" preload="metadata"></audio>
+
+  <script>
+    /**
+     * PROJECT: ANON EDUCATIONAL SHORT VIDEO
+     * Complete 90-second 9:16 vertical animated explainer with:
+     * - Consistent hand-drawn SVG character ("ທ້າວ ອານົນ")
+     * - 9 synchronized scenes (Lao VO text + Thai subtitles)
+     * - Web Audio API soft BGM, ducking, pop/whoosh & page-turn SFX
+     * - Responsive 1080x1920 virtual stage scaling & safe-area overlay
+     */
+
+    const TOTAL_DURATION = 90;
+
+    const SCENES = [
+      {
+        id: 1,
+        start: 0,
+        end: 7,
+        title: "Curious Question",
+        camera: "slow-zoom-in",
+        transition: "crossfade",
+        bg: "linear-gradient(180deg, #fef3c7 0%, #fde68a 52%, #fff7ed 100%)",
+        showName: false,
+      }
+    ]

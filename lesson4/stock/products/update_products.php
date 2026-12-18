@@ -99,7 +99,7 @@
     $sql = "select c.cate_name , c.cate_id , p.prod_id , p.prod_name , p.qty , p.bprice , p.sprice , p.remark from products p , categories c where p.cate_id = c.cate_id and prod_id = '$prod_id'";
     $select = mysqli_query($conn, $sql);
 
-    $data1 = mysqli_fetch_array($select)
+    $data = mysqli_fetch_array($select)
 
 
     ?>
@@ -116,39 +116,34 @@
                             <div class=" row">
                                 <div class=" col-md-6">
                                     <label for="" class=" fw-medium mt-3 form-label">ລະຫັດສິນຄ້າ</label>
-                                    <input type="number" name="prod_id" id="" class=" prod_id form-control" value="<?php echo $data1['prod_id']; ?>" readonly>
+                                    <input type="number" name="prod_id" id="" class=" prod_id form-control" value="<?php echo $data['prod_id']; ?>" readonly>
                                     <label for="" class=" fw-medium mt-3 form-label">ປະເພດສິນຄ້າ</label>
                                     <select name="cate_id" id="" class="cate_id form-select">
-                                        <option value="<?php echo $data1['cate_id']; ?>"><?php echo $data1['cate_name']; ?></option>
+                                        <option value="<?php echo $data['cate_id']; ?>"><?php echo $data['cate_name']; ?></option>
                                         <?php
-                                        include('../connect.php');
-                                        /**
-                                         * @var mysqli $conn
-                                         */
-                                        $prod_id = $_GET['prod_id'];
                                         $sql = "select * from categories";
                                         $select = mysqli_query($conn, $sql);
-                                        while($data = mysqli_fetch_array($select)){
+                                        while($row = mysqli_fetch_array($select)){
 
                                         
                                         ?>
-                                        <option value="<?php echo $data['cate_id']; ?>"><?php echo $data['cate_name']; ?></option>
+                                        <option value="<?php echo $row['cate_id']; ?>"><?php echo $row['cate_name']; ?></option>
                                         <?php }; ?>
                                     </select>
                                     <label for="" class=" fw-medium mt-3 form-label">ຊື່ສິນຄ້າ</label>
-                                    <input type="text" name="prod_name" id="" class=" prod_name form-control" value="<?php echo $data1['prod_name']; ?>">
+                                    <input type="text" name="prod_name" id="" class=" prod_name form-control" value="<?php echo $data['prod_name']; ?>">
                                 </div>
                                 <div class=" col-md-6">
                                     <label for="" class=" fw-medium mt-3 form-label">ຈຳນວນ</label>
-                                    <input type="number" name="qty" id="" class=" qty form-control" value="<?php echo $data1['qty']; ?>">
+                                    <input type="number" name="qty" id="" class=" qty form-control" value="<?php echo $data['qty']; ?>">
                                     <label for="" class=" fw-medium mt-3 form-label">ລາຄາຊື້</label>
-                                    <input type="number" name="bprice" id="" class=" bprice form-control" value="<?php echo $data1['bprice']; ?>">
+                                    <input type="number" name="bprice" id="" class=" bprice form-control" value="<?php echo $data['bprice']; ?>">
                                     <label for="" class=" fw-medium mt-3 form-label">ລາຄາຂາຍ</label>
-                                    <input type="number" name="sprice" id="" class=" sprice form-control" value="<?php echo $data1['sprice']; ?>">
+                                    <input type="number" name="sprice" id="" class=" sprice form-control" value="<?php echo $data['sprice']; ?>">
                                 </div>
                             </div>
                             <label for="" class=" fw-medium mt-3 form-label">ຄວາມຄິດເຫັນ</label>
-                            <textarea name="remark" id="" class="remark form-control"><?php echo $data1['remark']; ?></textarea>
+                            <textarea name="remark" id="" class="remark form-control"><?php echo $data['remark']; ?></textarea>
                             <div class=" py-3 d-flex justify-content-center gap-3">
                                 <a href="./select_products.php" class=" btn btn-outline-primary" role="button"><i class=" fas fa-arrow-circle-left   me-1 "></i>ເກັບຄືນ</a>
                                 <button type="button" class=" btn btn-warning send"><i class=" fas fa-pen me-1 "></i>ແກ້ໄຂ</button>

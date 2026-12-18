@@ -39,7 +39,7 @@
                 <h2 class=" text-center">ຕາຕະລາງຂໍ້ມູນສິນຄ້າ</h2>
             </div>
             <div class=" card-body">
-                <div class="mb-3">
+                <div class="mb-3 d-flex justify-content-center">
                     <a href="./form_products.php" class=" btn btn-info"><i class="fas fa-add"></i>ເພີ່ມຂໍ້ມູນ</a>
                 </div>
                 <div>
@@ -79,8 +79,8 @@
                                     <td><?php echo $data['cate_name']; ?></td>
                                     <td><?php echo $data['prod_name']; ?></td>
                                     <td><?php echo $data['qty']; ?></td>
-                                    <td><?php echo $data['bprice']; ?></td>
-                                    <td><?php echo $data['sprice']; ?></td>
+                                    <td><?php echo number_format($data['bprice'],0); ?> ກີບ</td>
+                                    <td><?php echo number_format($data['sprice'],0); ?> ກີບ</td>
                                     <td><?php echo $data['remark']; ?></td>
                                     <td><a href="./update_products.php?prod_id=<?php echo $data['prod_id']; ?>" class=" btn btn-warning"><i class="fas fa-cog fa-spin me-1"></i>ແກ້ໄຂ</a></td>
                                     <td><a href="./delete_producs.php?prod_id=<?php echo $data['prod_id']; ?>" class=" btn btn-danger delete"><i class="fas fa-trash me-1"></i>ລົບ</a></td>
