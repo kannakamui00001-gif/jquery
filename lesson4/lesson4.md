@@ -19,7 +19,7 @@
 ```sql
 create database db_stock character set utf8 collate utf8_general_ci;
 ```
-## **2 ຈົ່ງສ້າງຕາຕະລາງເພື່ອເກັບກຳຂໍ້ມູນຂອງປະເພດສິນຄ້າຊື່ວ່າ  create ຊື່ວ່າ categoies (ໃຫ້ຮອງຮັບພາສາລາວ) ເຊີ່ງມີຂໍ້ມູນດັ່ງນີ້ :**
+## **2 ຈົ່ງສ້າງຕາຕະລາງເພື່ອເກັບກຳຂໍ້ມູນຂອງປະເພດສິນຄ້າຊື່ວ່າ categoies (ໃຫ້ຮອງຮັບພາສາລາວ) ເຊີ່ງມີຂໍ້ມູນດັ່ງນີ້ :**
 
 ### **ໂດຍມີຂໍ້ມນດັ່ງນີ້ :** 
 + cate_id ລະຫັດປະເພດສິນຄ້າ PK (ກຳນົດໃຫ້ເປັນ key ຫຼັກເພື່ອໃ້ຊໃນການເຊື່ອມໂຍງ)
@@ -559,10 +559,8 @@ if (!$insert) {
 
 ### **ຄຳສັ່ງທີ່ໃຊ້ :**
 
-```cmd
-
+```sql
 create table receives ( r_id int auto_increment primary key , prod_id varchar(30) not null , foreign key (prod_id) references products(prod_id) , r_qty int not null , r_bprice decimal(12,2) not null , r_amount decimal(12,2) not null , r_date date not null , r_time time not null , remark varchar(30) not null)default charset = utf8;
-
 ```
 
 - ຕາຕະລາງ receives ຈະເຊື່ອມກັບຕາຕະລາງ products ດ້ວຍ feild prod_id ເພື່ອໃຫ້ຮູ້ວ່າສິນຄ້ານຳເຂົ້າມາແມ່ນສິນຄ້າຫຍັງແດ່
