@@ -179,16 +179,29 @@ if ($check <> 0) {
 
 ## **5 ຈົ່ງສ້າງຕາຕະລາງ ເພື່ອເກັບກຳຂໍ້ມູນສິນຄ້ານຳເຂົ້າ ຊື່ວ່າ receiveis (ໃຫ້ຮອງຮັບພາສາລາວ) ມີຂໍ້ມູນດັ່ງນີ້**
 
-r_id ລະຫັດສິນຄ້ານຳເເຂົ້າ PK
-prod_id ລະຫັດຂໍ້ມູນສິນຄ້າ FK
-r_qty ຈຳນວນນຳເຂົ້າ
-r_bprice ລາຄານຳເຂົ້າ
-r_amount ລວມເປັນເງິນ
-r_date ວັນທີເດືອນປີນຳເຂົ້າ
-r_time ເວລານຳເຂົ້າ
-remark ໝາຍເຫດ
+    r_id ລະຫັດສິນຄ້ານຳເເຂົ້າ PK
+    prod_id ລະຫັດຂໍ້ມູນສິນຄ້າ FK
+    r_qty ຈຳນວນນຳເຂົ້າ
+    r_bprice ລາຄານຳເຂົ້າ
+    r_amount ລວມເປັນເງິນ
+    r_date ວັນທີເດືອນປີນຳເຂົ້າ
+    r_time ເວລານຳເຂົ້າ
+    remark ໝາຍເຫດ
 
 ### **ຄຳສັ່ງທີ່ໃຊ້ :**
 
 create table receives ( r_id int auto_increment primary key , prod_id varchar(30) not null , foreign key (prod_id) references products(prod_id) , r_qty int not null , r_bprice decimal(12,2) not null , r_amount decimal(12,2) not null , r_date date not null , r_time time not null , remark varchar(30) not null)default charset = utf8;
 
+- ຕາຕະລາງ receives ຈະເຊື່ອມກັບຕາຕະລາງ products ດ້ວຍ feild prod_id ເພື່ອໃຫ້ຮູ້ວ່າສິນຄ້ານຳເຂົ້າມາແມ່ນສິນຄ້າຫຍັງແດ່
+
+## 5.1 ຈົ່ງສ້າງຟອມ (form_receives.php) ເພື່ອໃຊ້ໃນການບປ້ອນຂໍ້ມູນຈາກຟອມແລ້ວນຳມາບັນທຶກລົງໃນຕາຕະລາງ receives ໂດຍມີເງື່ອນໄຂວ່າ ທຸກຄັ້ງທີ່ບັນທຶກເຂົ້າໄປນັ້ນ ຕ້ອງໃຫ້ຈຳນວນສິນຄ້າ ຢູ່ໃນຕາຕະລາງ products ເພື່ອຂື້ນຕາມຈຳນວນທີ່ເຮົາບັນທຶກເຂົ້າໄປນັ້ນ
+
+### **ຄຳສັ່ງທີ່ໃຊ້ :**
+
+## 5.2 ຫຼັງຈາກນັ້ນໃຫ້ສ້າງ form ລາຍງານຂ້ໍມູນຊື່ວ່າ (select_receives.php) ເພື່ອດຶ່ງຂໍ້ມູນຈາກຕາຕະລາງ receives ໃນຖານຂໍ້ມູນອອກມາສະແດງຜົນໃນໜ້າ web application ພ້ອມທັງໃຫ້ສາມາດແກ້ໄຂ ແລະ ລົບຂໍ້ມູນໄດ້.accordion
+
+### **ຄຳສັ່ງທີ່ໃຊ້ ເຮັດ select :**
+
+### **ຄຳສັ່ງທີ່ໃຊ້ ເຮັດ update :**
+
+### **ຄຳສັ່ງທີ່ໃຊ້ ເຮັດ delete :**
