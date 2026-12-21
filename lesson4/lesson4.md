@@ -190,7 +190,11 @@ if ($check <> 0) {
 
 ### **ຄຳສັ່ງທີ່ໃຊ້ :**
 
+```cmd
+
 create table receives ( r_id int auto_increment primary key , prod_id varchar(30) not null , foreign key (prod_id) references products(prod_id) , r_qty int not null , r_bprice decimal(12,2) not null , r_amount decimal(12,2) not null , r_date date not null , r_time time not null , remark varchar(30) not null)default charset = utf8;
+
+```
 
 - ຕາຕະລາງ receives ຈະເຊື່ອມກັບຕາຕະລາງ products ດ້ວຍ feild prod_id ເພື່ອໃຫ້ຮູ້ວ່າສິນຄ້ານຳເຂົ້າມາແມ່ນສິນຄ້າຫຍັງແດ່
 
