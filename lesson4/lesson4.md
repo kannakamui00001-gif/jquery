@@ -20,21 +20,7 @@
 create database db_stock character set utf8 collate utf8_general_ci;
 ```
 
-## **2 ສ່ວນຂອງ products**
-
-## **1). ຈົ່ງສ້າງຕາຕະລາງເພື່ອເກັບກຳຂໍ້ມູນຂອງປະເພດສິນຄ້າຊື່ວ່າ categoies (ໃຫ້ຮອງຮັບພາສາລາວ) ເຊີ່ງມີຂໍ້ມູນດັ່ງນີ້ :**
-
-### **ໂດຍມີຂໍ້ມນດັ່ງນີ້ :** 
-+ cate_id ລະຫັດປະເພດສິນຄ້າ PK (ກຳນົດໃຫ້ເປັນ key ຫຼັກເພື່ອໃ້ຊໃນການເຊື່ອມໂຍງ)
-+ cate_name  ຊື່ປະເພດສິຄ້າ
-+ remark ໝາຍເຫດ
-
-### **ຄຳສັ່ງທີ່ໃຊ້ :** 
-
-```sql
-create table categories ( cate_id int auto_increment primary key , cate_name varchar(30) not null , remark varchar(30) not null) default charset = utf8;
-```
-## **2). ຈົ່ງສ້າງ folder ຊື່ວ່າ stock ຫຼັງຈາກນັ້ນໃຫ້ສ້າງ file ຊື່ວ່າ connect.php ເພື່ມເຊື່ອມໂຍງກັບຖານຂໍ້ມູນ db_stock**
+## **2. ຈົ່ງສ້າງ folder ຊື່ວ່າ stock ຫຼັງຈາກນັ້ນໃຫ້ສ້າງ file ຊື່ວ່າ connect.php ເພື່ມເຊື່ອມໂຍງກັບຖານຂໍ້ມູນ db_stock**
 
 ### **ຄຳສັ່ງທີ່ໃຊ້ :**
 
@@ -51,7 +37,22 @@ mysqli_set_charset($conn , "utf8");
 
 ?>
 ```
-## **4 ຈົ່ງສ້າງຟອມ (form_categories.php) ເພື່ອໃຊ້ໃນການປ້ອນຂໍ້ມູນ ໃຫ້ນຳໃຊ້ bootstrap ເພື່ອໃຫ້ແບບຟອມຮອງຮັບທຸກໆອຸປະກອນແລະໃຫ້ນຳໃຊ້ jquery ເພື່ອສົ່ງຂໍ້ມູນໄປຫາຟາມທີ່ຮັບ**
+
+## **3 ສ່ວນຂອງ products**
+
+## **1). ຈົ່ງສ້າງຕາຕະລາງເພື່ອເກັບກຳຂໍ້ມູນຂອງປະເພດສິນຄ້າຊື່ວ່າ categoies (ໃຫ້ຮອງຮັບພາສາລາວ) ເຊີ່ງມີຂໍ້ມູນດັ່ງນີ້ :**
+
+### **ໂດຍມີຂໍ້ມນດັ່ງນີ້ :** 
++ cate_id ລະຫັດປະເພດສິນຄ້າ PK (ກຳນົດໃຫ້ເປັນ key ຫຼັກເພື່ອໃ້ຊໃນການເຊື່ອມໂຍງ)
++ cate_name  ຊື່ປະເພດສິຄ້າ
++ remark ໝາຍເຫດ
+
+### **ຄຳສັ່ງທີ່ໃຊ້ :** 
+
+```sql
+create table categories ( cate_id int auto_increment primary key , cate_name varchar(30) not null , remark varchar(30) not null) default charset = utf8;
+```
+## **2). ຈົ່ງສ້າງຟອມ (form_categories.php) ເພື່ອໃຊ້ໃນການປ້ອນຂໍ້ມູນ ໃຫ້ນຳໃຊ້ bootstrap ເພື່ອໃຫ້ແບບຟອມຮອງຮັບທຸກໆອຸປະກອນແລະໃຫ້ນຳໃຊ້ jquery ເພື່ອສົ່ງຂໍ້ມູນໄປຫາຟາມທີ່ຮັບ**
 
 ### **ຄຳສັ່ງທີ່ໃຊ້ :**
 ```php
