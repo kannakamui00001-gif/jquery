@@ -177,4 +177,18 @@ if ($check <> 0) {
 
 ### **ຄຳສັ່ງທີ່ໃຊ້ :**
 
-## 5
+## **5 ຈົ່ງສ້າງຕາຕະລາງ ເພື່ອເກັບກຳຂໍ້ມູນສິນຄ້ານຳເຂົ້າ ຊື່ວ່າ receiveis (ໃຫ້ຮອງຮັບພາສາລາວ) ມີຂໍ້ມູນດັ່ງນີ້**
+
+r_id ລະຫັດສິນຄ້ານຳເເຂົ້າ PK
+prod_id ລະຫັດຂໍ້ມູນສິນຄ້າ FK
+r_qty ຈຳນວນນຳເຂົ້າ
+r_bprice ລາຄານຳເຂົ້າ
+r_amount ລວມເປັນເງິນ
+r_date ວັນທີເດືອນປີນຳເຂົ້າ
+r_time ເວລານຳເຂົ້າ
+remark ໝາຍເຫດ
+
+### **ຄຳສັ່ງທີ່ໃຊ້ :**
+
+create table receives ( r_id int auto_increment primary key , prod_id varchar(30) not null , foreign key (prod_id) references products(prod_id) , r_qty int not null , r_bprice decimal(12,2) not null , r_amount decimal(12,2) not null , r_date date not null , r_time time not null , remark varchar(30) not null)default charset = utf8;
+
