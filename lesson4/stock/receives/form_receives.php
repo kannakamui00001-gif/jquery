@@ -92,22 +92,23 @@
                     <div class="card-body">
                         <form action="">
                             <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group">
+                                <div class="form-group text-center">
                                         <label for=""><b>ລະຫັດສິນຄ້າ</b></label>
-                                        <input type="text" class="form-control" placeholder="ປ້ອນລະຫັດ" id="prod_id">
+                                        <input type="text" class="form-control text-center" placeholder="ປ້ອນລະຫັດ" id="prod_id">
                                     </div>
+                                <div class="col-md-6">
                                     <div class="form-group mt-3">
                                         <label for=""><b>ຊື່ສິນຄ້າ</b></label>
                                         <input type="text" class="form-control" placeholder="ປ້ອນຊື່ສິນຄ້າ" id="prod_name" readonly>
                                     </div>
-                                </div>
-                                <div class="col-md-6">
                                     <div class="form-group ">
                                         <label for=""><b>ຈຳນວນຮັບເຂົ້າ</b></label>
                                         <input type="number" class="form-control" placeholder="ປ້ອນຈຳນວນນຳເຂົ້າ" id="r_qty">
                                     </div>
-                                    <div class="form-group ">
+                                </div>
+                                <div class="col-md-6">
+                                    
+                                    <div class="form-group mt-3">
                                         <label for=""><b>ລາຄາຊື້</b></label>
                                         <input type="number" class="form-control" placeholder="ປ້ອນຈຳນວນນຳເຂົ້າ" id="r_bprice" readonly>
                                     </div>
