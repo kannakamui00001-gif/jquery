@@ -587,16 +587,24 @@ create table receives ( r_id int auto_increment primary key , prod_id varchar(30
 
 ### ມີຂໍ້ມູນດັ່ງນີ້ : 
 
-- o_id ລະຫັດສິນຄ້າຂາຍອອກ PK 
-- bill_no   ເລກທີ່ໃບບິນ
-- o_qty     ຈຳນວນ
-- o_sprice  ລາຄາຂາຍ
-- o_amount  ເງິນລວມ
-- o_date ວັນທີ່ເດືອນປີຂາຍ
-- o_time ເວລາຂາຍ
-- bill_status ສະຖານະບິນ
-- remark ໝາຍເຫດ
+- o_id ລະຫັດສິນຄ້າຂາຍອອກ PK  <br>
+- bill_no   ເລກທີ່ໃບບິນ <br>
+- o_qty     ຈຳນວນ <br>
+- o_sprice  ລາຄາຂາຍ <br>
+- o_amount  ເງິນລວມ <br>
+- o_date ວັນທີ່ເດືອນປີຂາຍ <br>
+- o_time ເວລາຂາຍ <br>
+- bill_status ສະຖານະບິນ <br>
+- remark ໝາຍເຫດ <br>
   
+### ຄຳສັ່ງທີ່ໃຊ້ :  
+
+```sql
+create table receives ( r_id int auto_increment primary key , prod_id varchar(30) not null , foreign key (prod_id) references products(prod_id) , r_qty int not null , r_bprice decimal(12,2) not null , r_amount decimal(12,2) not null , r_date date not null , r_time time not null , remark varchar(30) not null)default charset = utf8;
+```
+
+create table orders ( o_id int(30) auto_increment primary key , bill_on int(30) not null , prod_id varchar(30) not null , foreign key (prod_id) references products(prod_id) , o_qty int(30) not null , o_sprice decimal(12,2) not null , o_amount decimal(12,2) not null , o_date date not null , o_time time not null , bill_status varchar(30) not null , reamrk varchar(30) not null)default charset = utf8;
+
 #### ໝາຍເຫດ : ຕາຕະລາງ ຈະເຊື່ອມໂຍງກັບຕາຕະລາງ products ດ້ວຍ feild prod_id ເພື່ອໃຫ້ຮູ້ວ່າສິນຄ້າທີ່ຂາຍອອກນັ້ນມີສິນຄ້າຫຍັງແດ່?
 
 ### 2). ຈົ່ງສ້າງ form_orders.php ທຸກຄັ້ງທີ່ບັນທຶກຂໍ້ມູນຕ້ອງສາມາດອອກໃບບິນໄດ້
