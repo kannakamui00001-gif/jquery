@@ -23,9 +23,9 @@
                     <div class=" card-body">
                         <form action="">
                             <div class="row">
-                                <div class=" px-5">
-                                    <label for="" class=" fw-medium mt-3 form-label ">ລະຫັດສິນຄ້າ</label>
-                                    <input type="number" id="prod_id" class=" form-control " placeholder="001 : ປ້ອນລະຫັດ">
+                                <div class=" px-5 text-center">
+                                    <label for="" class=" fw-medium mt-3 form-label text-center">ລະຫັດສິນຄ້າ</label>
+                                    <input type="number" id="prod_id" class=" form-control text-center " placeholder="001 : ປ້ອນລະຫັດ">
                                 </div>
                                 <div class="col-md-1"></div>
                                 <div class="col-md-5">
