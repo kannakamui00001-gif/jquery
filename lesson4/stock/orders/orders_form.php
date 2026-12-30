@@ -9,7 +9,41 @@
     <link rel="stylesheet" href="../fontawesome-free-7.3.1-web/css/all.min.css">
     <script src="../java/jquery.js"></script>
     <script src="../java/alert.js"></script>
-
+    <script>
+        $(document).ready(function () {
+            $('#prod_id').keyup(function (e) { 
+                e.preventDefault();
+                var prod_id = $('#prod_id').val();
+                $.get('./get_orders.php',{
+                    prod_id : prod_id
+                },
+                function(output){
+                    $('#prod_name').val(output);
+                }       
+            );
+                $.get('./get_sprice.php',{
+                    prod_id : prod_id
+                },
+                function(output){
+                    $('#o_sprice').val(output);
+                }       
+            );
+            // ຄິດໄລ່ເງິນລວມ
+            $('#o_price').keyup(function (e) { 
+                var o_sprice = parseInt($('#o_sprice').val());
+                var o_qty = parseInt($('#o_qty').val());
+                var  totals = parseInt(o_sprice * o_qty) || 0;
+                $('#o_amount').val(totals);
+            });
+            $('#o_qty').keyup(function (e) { 
+                var o_sprice = parseInt($('#o_sprice').val());
+                var o_qty = parseInt($('#o_qty').val());
+                var  totals = parseInt(o_sprice * o_qty) || 0;
+                $('#o_amount').val(totals);
+            });
+            });
+        });
+    </script>
 </head>
 
 <body>
