@@ -8,6 +8,20 @@
     <link rel="stylesheet" href="../fontawesome-free-7.3.1-web/css/all.min.css">
     <script src="../java/jquery.js"></script>
     <script src="../java/alert.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#search').click(function(){
+                var date1 = $('#date1').val();
+                var date2 = $('#date2').val();
+                $.get('search_receives.php',{
+                    date1:date1,
+                    date2:date2,
+                },function (output) { 
+                    $('.show_search').html(output);
+                 });
+            });
+        });
+    </script>
 </head>
 <body>
     <?php
@@ -38,7 +52,7 @@
                 </div>
                 <div class=" card-body">
                     <div class=" row">
-                        <div class="show-search">
+                        <div class="show_search">
                             <table class=" table table-bordered table-sm table-striped table-hover">
                                 <thead>
                                     <tr>
